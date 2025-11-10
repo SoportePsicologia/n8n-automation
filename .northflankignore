@@ -1,0 +1,12 @@
+# Archivos y carpetas a ignorar en el despliegue
+n8n_data/
+.git/
+.gitignore
+*.log
+*.sqlite
+*.journal
+comando_importante.txt
+docker-compose.yml
+.env
+.env.local
+

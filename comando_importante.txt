@@ -1,0 +1,3 @@
+comando importante n8n.
+
+ssh -R 80:localhost:5678 nokey@tun.localhost.run

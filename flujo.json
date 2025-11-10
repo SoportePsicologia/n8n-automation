@@ -1,0 +1,60 @@
+{
+  "name": "Telegram Echo Bot Simple",
+  "nodes": [
+    {
+      "parameters": {
+        "events": [
+          "message"
+        ]
+      },
+      "id": "5f9b4b39-f9a8-43e9-a5c3-b45b53d5080c",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        440
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": ""
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendMessage",
+        "chatId": "={{$json.message.chat.id}}",
+        "text": "={{`Recibido: '${$json.message.text}'`}}"
+      },
+      "id": "f5f59530-5b45-420a-8438-16e033d52d9b",
+      "name": "Responder Mensaje",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1140,
+        440
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": ""
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Responder Mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

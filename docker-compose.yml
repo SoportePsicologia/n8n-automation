@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  n8n:
+    image: n8nio/n8n:1.108.2
+    container_name: n8n
+    restart: always
+    ports:
+      - "3000:5678"
+    environment:
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - N8N_BINARY_DATA_MODE=filesystem
+      - N8N_HOST=https://9e29bfae17c7b8.lhr.life
+      - N8N_PROTOCOL=http
+      - WEBHOOK_URL=https://9e29bfae17c7b8.lhr.life
+      - TZ=${TZ}
+    # Bind mount a una carpeta de Windows para persistencia
+    volumes:
+      - C:\n8n-docker\n8n_data:/home/node/.n8n

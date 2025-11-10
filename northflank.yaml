@@ -1,0 +1,31 @@
+version: "1"
+
+services:
+  n8n:
+    image: n8nio/n8n:1.108.2
+    ports:
+      - port: 5678
+        protocol: http
+    environment:
+      - N8N_BINARY_DATA_MODE=filesystem
+      - N8N_HOST=${N8N_HOST}
+      - N8N_PROTOCOL=https
+      - WEBHOOK_URL=${WEBHOOK_URL}
+      - TZ=${TZ:-UTC}
+    volumes:
+      - name: n8n-data
+        path: /home/node/.n8n
+    resources:
+      memory: 1Gi
+      cpu: 500m
+    healthcheck:
+      path: /healthz
+      port: 5678
+      interval: 30
+      timeout: 10
+      retries: 3
+
+volumes:
+  n8n-data:
+    size: 10Gi
+
